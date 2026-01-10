@@ -1,0 +1,59 @@
+# Kubernetes Deployment for nginx web server
+# This deployment creates 2 replicas of nginx for high availability
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    app: nginx
+    environment: workshop
+spec:
+  # Number of pod replicas
+  replicas: 2
+
+  # Selector to identify which pods belong to this deployment
+  selector:
+    matchLabels:
+      app: nginx
+
+  # Pod template
+  template:
+    metadata:
+      labels:
+        app: nginx
+        version: v1
+    spec:
+      containers:
+      - name: nginx
+        # Using nginx 1.25 - a stable, well-tested version
+        image: nginx:1.25
+        ports:
+        - containerPort: 80
+          name: http
+          protocol: TCP
+
+        # Resource limits to prevent overconsumption
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "100m"
+          limits:
+            memory: "128Mi"
+            cpu: "200m"
+
+        # Readiness probe - ensures pod is ready before receiving traffic
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+
+        # Liveness probe - restarts pod if it becomes unhealthy
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 15
+          periodSeconds: 20

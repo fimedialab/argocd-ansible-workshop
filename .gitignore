@@ -1,0 +1,53 @@
+# Python
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+venv/
+env/
+.venv
+.env
+*.egg-info/
+dist/
+build/
+
+# Ansible
+*.retry
+.vault_pass
+.vault_password
+*.log
+
+# Kubernetes
+kubeconfig*
+*.key
+*.crt
+*.pem
+*.cert
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Secrets
+secrets/
+*.secret
+.secrets
+
+# Kind/Minikube
+.kube/
+
+# Temporary files
+*.bak
+*.orig
+*.tmp
