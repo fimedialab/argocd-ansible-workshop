@@ -1,0 +1,24 @@
+# Kubernetes Service for nginx application
+# Exposes the nginx deployment within the cluster
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+  labels:
+    app: nginx
+spec:
+  # ClusterIP = accessible only within the cluster
+  # Use LoadBalancer for cloud environments or NodePort for external access
+  type: ClusterIP
+
+  # Selector to find pods with matching labels
+  selector:
+    app: nginx
+
+  # Port configuration
+  ports:
+  - protocol: TCP
+    port: 80        # Port exposed by the service
+    targetPort: 80  # Port on the pod
+    name: http

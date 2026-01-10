@@ -1,0 +1,69 @@
+# ArgoCD Application Resource
+# Defines how ArgoCD should deploy and manage the nginx application
+
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nginx-app
+  namespace: argocd
+  # Finalizers ensure proper cleanup when application is deleted
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  # Project name - 'default' is the built-in project
+  project: default
+
+  # Source: Where is the desired state defined?
+  source:
+    # TODO: Update this with YOUR GitHub username or fork URL
+    repoURL: https://github.com/YOUR_USERNAME/argocd-ansible-workshop
+    # Branch, tag, or commit to track
+    targetRevision: HEAD
+    # Path within the repository
+    path: module-01-gitops-argocd-intro/examples/nginx-app
+
+  # Destination: Where should the application be deployed?
+  destination:
+    # Target cluster (in-cluster URL)
+    server: https://kubernetes.default.svc
+    # Target namespace
+    namespace: default
+
+  # Sync Policy: How should ArgoCD sync the application?
+  syncPolicy:
+    # Automated sync settings
+    automated:
+      # Prune resources that are no longer defined in Git
+      prune: true
+      # Self-heal: automatically sync when cluster state deviates from Git
+      selfHeal: true
+      # Allow empty: permit sync even if no resources
+      allowEmpty: false
+
+    # Sync options
+    syncOptions:
+      # Create namespace if it doesn't exist
+      - CreateNamespace=true
+      # Validate resources before applying
+      - Validate=true
+      # Use server-side apply (recommended for newer K8s versions)
+      # - ServerSideApply=true
+
+    # Retry policy for failed syncs
+    retry:
+      # Number of retry attempts
+      limit: 5
+      backoff:
+        # Initial retry delay
+        duration: 5s
+        # Multiplier for subsequent retries
+        factor: 2
+        # Maximum retry delay
+        maxDuration: 3m
+
+  # Ignore differences in certain fields (optional)
+  # ignoreDifferences:
+  # - group: apps
+  #   kind: Deployment
+  #   jsonPointers:
+  #   - /spec/replicas
