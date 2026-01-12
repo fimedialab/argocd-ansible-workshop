@@ -285,6 +285,61 @@ kubectl describe pod <pod-name> -n <namespace> | grep -A 10 Readiness
 # Fix probe or remove temporarily
 ```
 
+### Application Shows "Repository Not Found" Error
+
+**Symptoms:**
+- Error: `authentication required: Repository not found`
+- Application won't sync
+- Shows "Failed to load target state"
+
+**This is the most common error for first-time users!**
+
+**Diagnosis:**
+
+```bash
+# Check if repository is added to ArgoCD
+argocd repo list
+
+# Check application details
+argocd app get <app-name>
+```
+
+**Solutions:**
+
+**Step 1: Add repository to ArgoCD**
+```bash
+# For the main workshop repository
+argocd repo add https://github.com/fimedialab/argocd-ansible-workshop
+
+# For your fork
+argocd repo add https://github.com/YOUR_USERNAME/argocd-ansible-workshop
+
+# For private repositories
+argocd repo add https://github.com/YOUR_USERNAME/argocd-ansible-workshop \
+  --username YOUR_USERNAME \
+  --password YOUR_GITHUB_TOKEN
+```
+
+**Step 2: Verify repository was added**
+```bash
+argocd repo list
+# Should show "CONNECTION STATUS: Successful"
+```
+
+**Step 3: Update application YAML if needed**
+```bash
+# Make sure YOUR_USERNAME is replaced with actual username
+vi module-01-gitops-argocd-intro/examples/nginx-app/argocd-application.yaml
+```
+
+**Step 4: Refresh application**
+```bash
+argocd app get <app-name> --hard-refresh
+argocd app sync <app-name>
+```
+
+**See also:** [docs/argocd-repository-setup.md](../docs/argocd-repository-setup.md) for detailed guide.
+
 ### Application Shows "OutOfSync"
 
 **Symptoms:**

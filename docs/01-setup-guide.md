@@ -210,7 +210,49 @@ git commit -m "Update ArgoCD application with my fork URL"
 git push origin main
 ```
 
-### 6.3 Create Application in ArgoCD
+### 6.3 Add Repository to ArgoCD (CRITICAL STEP!)
+
+Before creating the application, you must tell ArgoCD about your Git repository:
+
+**For the main workshop repository (public):**
+```bash
+argocd repo add https://github.com/fimedialab/argocd-ansible-workshop
+```
+
+**For your forked repository (if you forked it):**
+```bash
+# Public fork
+argocd repo add https://github.com/YOUR_USERNAME/argocd-ansible-workshop
+
+# Private fork (requires GitHub Personal Access Token)
+argocd repo add https://github.com/YOUR_USERNAME/argocd-ansible-workshop \
+  --username YOUR_USERNAME \
+  --password YOUR_GITHUB_TOKEN
+```
+
+**Creating a GitHub Personal Access Token (if needed for private repos):**
+1. Go to GitHub → Settings → Developer settings → Personal access tokens
+2. Click "Generate new token (classic)"
+3. Name: "ArgoCD Workshop"
+4. Scopes: Select `repo` (full control of private repositories)
+5. Click "Generate token"
+6. Copy the token (you won't see it again!)
+
+**Verify repository was added:**
+```bash
+argocd repo list
+```
+
+You should see your repository listed with "CONNECTION STATUS: Successful".
+
+**Via UI (Alternative):**
+1. Open ArgoCD UI: https://localhost:8080
+2. Go to **Settings** → **Repositories** → **Connect Repo**
+3. Enter repository URL
+4. Add credentials if private
+5. Click **Connect**
+
+### 6.4 Create Application in ArgoCD
 
 **Via CLI:**
 ```bash
@@ -229,7 +271,7 @@ kubectl apply -f module-01-gitops-argocd-intro/examples/nginx-app/argocd-applica
    - **Namespace:** default
 3. Click "Create"
 
-### 6.4 Verify Deployment
+### 6.5 Verify Deployment
 
 ```bash
 # Check ArgoCD application
@@ -243,7 +285,9 @@ kubectl get pods
 kubectl get services
 ```
 
-### 6.5 Access the Application
+**Expected:** All resources should be deployed successfully. If you see the "Repository not found" error, go back to step 6.3 and ensure the repository was added to ArgoCD.
+
+### 6.6 Access the Application
 
 ```bash
 kubectl port-forward svc/nginx-service 8081:80
