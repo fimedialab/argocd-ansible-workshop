@@ -10,7 +10,7 @@ metadata:
     environment: workshop
 spec:
   # Number of pod replicas
-  replicas: 2
+  replicas: 4
 
   # Selector to identify which pods belong to this deployment
   selector:
