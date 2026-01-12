@@ -16,7 +16,7 @@ spec:
   # Source: Where is the desired state defined?
   source:
     # TODO: Update this with YOUR GitHub username or fork URL
-    repoURL: https://github.com/YOUR_USERNAME/argocd-ansible-workshop
+    repoURL: https://github.com/ionSurf/argocd-ansible-workshop
     # Branch, tag, or commit to track
     targetRevision: HEAD
     # Path within the repository
