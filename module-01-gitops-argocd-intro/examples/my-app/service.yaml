@@ -1,0 +1,17 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: apache-service
+  labels:
+    app: apache
+spec:
+  selector:
+    app: apache # Selects pods with the label "app: apache"
+  # type: LoadBalancer # Use NodePort or ClusterIP if LoadBalancer is unavailable
+  type: ClusterIP
+  ports:
+  - protocol: TCP
+    port: 80 # The port the service exposes
+    targetPort: 80 # The port on the pods to forward traffic to
+    name: apache
